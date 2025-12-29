@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Moana</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #fff0f5; /* very light pink */
+      font-family: 'Cursive', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Pacifico', cursive; /* Elegant cursive */
+      font-size: 2.5rem;
+      word-break: break-word;
+    }
+    .buttons {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    button {
+      font-size: 1.25rem;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease, font-size 0.3s ease;
+      min-width: 100px;
+    }
+    .yes-btn {
+      background-color: #28a745;
+      color: white;
+    }
+    .no-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+    #celebration {
+      display: none;
+      text-align: center;
+    }
+    .emoji {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+    .confetti {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: hsl(var(--hue), 100%, 70%);
+      animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotateZ(360deg);
+      }
+    }
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.75rem;
+      }
+      button {
+        font-size: 1rem;
+        padding: 10px 16px;
+      }
+    }
+.typewriter {
+  overflow: hidden;              /* Hides text until it's revealed */
+  white-space: nowrap;           /* Keeps text on one line */
+  border-right: 3px solid #000;  /* Cursor */
+  width: 0;
+  animation: 
+    typing 5s steps(26, end) forwards,
+    blink 0.7s step-end infinite;
+}
+
+/* Typing effect */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 26ch }
+}
+
+/* Cursor blink */
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+
+.fade-name {
+  font-family: 'Pacifico', cursive; /* Elegant cursive */
+  font-size: 1.6rem;
+  font-weight: normal;
+  opacity: 0;
+  text-align: center;
+
+  animation: fadeInOut 8s ease-in-out forwards;
+}
+
+/* Animation timeline */
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <div id="main">
+    <h1 class="fade-name">Holyseed Isoma Annie Moana <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="red" class="bi bi-hearts" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M4.931.481c1.627-1.671 5.692 1.254 0 5.015-5.692-3.76-1.626-6.686 0-5.015m6.84 1.794c1.084-1.114 3.795.836 0 3.343-3.795-2.507-1.084-4.457 0-3.343M7.84 7.642c2.71-2.786 9.486 2.09 0 8.358-9.487-6.268-2.71-11.144 0-8.358"/>
+</svg></h1>
+    <h1 class="typewriter">Will you be my Girlfriend?<span style="font-size: 2rem;">💐</span>
+</h1>
+    <div class="buttons">
+      <button class="no-btn" id="noBtn">No</button>
+      <button class="yes-btn" id="yesBtn">Yes</button>
+    </div>
+  </div>
+
+  <div id="celebration">
+    <div class="emoji">💖🥳💍</div>
+    <h1>Yay! She said yes!</h1>
+    <div class="confetti" id="confettiContainer"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const main = document.getElementById('main');
+    const celebration = document.getElementById('celebration');
+    let yesScale = 1;
+    let noScale = 1;
+
+    noBtn.addEventListener('click', () => {
+      yesScale += 0.5;
+      noScale /= 1.5;
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform = `scale(${noScale})`;
+      if (noScale < 0.1) {
+        noBtn.style.display = 'none';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      main.style.display = 'none';
+      celebration.style.display = 'block';
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      const container = document.getElementById('confettiContainer');
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.top = `-${Math.random() * 20}px`;
+        confetti.style.setProperty('--hue', Math.floor(Math.random() * 360));
+        container.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
